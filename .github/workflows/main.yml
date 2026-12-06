@@ -1,0 +1,11 @@
+name: Test Docker
+on: [push]
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire l'image Docker
+        run: docker build -t ue19-lab-05 .
+      - name: Lancer le conteneur
+        run: docker run --rm ue19-lab-05
